@@ -1,0 +1,46 @@
+# GitHub'a her gonderimde (veya Actions sekmesinden elle) Windows ve Mac uygulamalarini derler.
+# Hazir dosyalar: GitHub > Actions > son calisma > Artifacts (YukTahmini-Windows, YukTahmini-Mac)
+name: Uygulamalari derle
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Paketleri kur
+        run: pip install -r requirements.txt pyinstaller
+      - name: Uygulamayi paketle
+        run: >
+          pyinstaller --noconfirm --clean --onefile --windowed
+          --name YukTahmini --icon ikon.ico
+          --add-data "ikon.png;." --add-data "data;data" main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YukTahmini-Windows
+          path: dist/YukTahmini.exe
+
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Paketleri kur
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -r requirements.txt pyinstaller
+      - name: Uygulamayi paketle
+        run: bash paketle_mac.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YukTahmini-Mac
+          path: Uygulamalar/Mac/YukTahmini-Mac.zip

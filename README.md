@@ -51,6 +51,7 @@ python main.py
 
 Python kurulu olmayan bilgisayarlar için tek dosyalık uygulama üretilebilir:
 macOS'ta `bash paketle_mac.sh`, Windows'ta `paketle_windows.bat` (PyInstaller kullanır).
+Depoya her gönderimde GitHub Actions iki uygulamayı da derliyor (Actions sekmesi → son çalışma → Artifacts).
 
 ### Veri biçimi
 
@@ -140,7 +141,8 @@ python main.py
 If `scikit-learn` is not installed, the application still runs with the random forest model disabled.
 
 A standalone application can be built for computers without Python: `bash paketle_mac.sh` on macOS,
-`paketle_windows.bat` on Windows (uses PyInstaller).
+`paketle_windows.bat` on Windows (uses PyInstaller). GitHub Actions also builds both on every push
+(Actions tab → latest run → Artifacts).
 
 ### Data format
 
