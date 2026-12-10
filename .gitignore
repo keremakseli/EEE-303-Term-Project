@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+build/
+dist/
+*.spec
+ikon.icns
+.venv-win/
+.idea/
+Uygulamalar/Mac/*.app
+Uygulamalar/**/*.zip
+Uygulamalar/**/*.exe
